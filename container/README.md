@@ -1,6 +1,6 @@
-# BEAST with Apptainer or Singularity
+# nn-BEAST with Apptainer or Singularity
 
-The recommended SIF uses nn-BEAST v0.2.0 (epoch 1,108). Check that `apptainer run --cleanenv "$SIF" --version` prints `nn-BEAST 0.2.0`. The SIF contains BEAST, the model, Python, and CUDA-enabled PyTorch. Use an x86-64 Linux machine. For GPU inference, the host NVIDIA driver must support CUDA 12.8.
+The recommended SIF uses nn-BEAST v0.2.0 (epoch 1,108). Check that `apptainer run --cleanenv "$SIF" --version` prints `nn-BEAST 0.2.0`. The SIF contains nn-BEAST, the model, Python, and CUDA-enabled PyTorch. Use an x86-64 Linux machine. For GPU inference, the host NVIDIA driver must support CUDA 12.8.
 
 ## Run
 
