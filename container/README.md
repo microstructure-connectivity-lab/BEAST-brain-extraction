@@ -16,10 +16,10 @@ Add `--brain-extracted /data/scan_brain.nii.gz` to also write the brain-extracte
 
 ## Get the SIF
 
-Build the SIF from the [release wheel](https://github.com/schillkg/BEAST-brain-extraction/releases/download/v0.2.0/animal_brainmask-0.2.0-py3-none-any.whl) and the scripts in this directory. The build host needs internet access, Apptainer or Singularity, curl, and squashfs-tools. Run these commands from the repository directory.
+Build the SIF from the [release wheel](https://github.com/microstructure-connectivity-lab/BEAST-brain-extraction/releases/download/v0.2.0/animal_brainmask-0.2.0-py3-none-any.whl) and the scripts in this directory. The build host needs internet access, Apptainer or Singularity, curl, and squashfs-tools. Run these commands from the repository directory.
 
 ```bash
-base=https://github.com/schillkg/BEAST-brain-extraction/releases/download/v0.2.0
+base=https://github.com/microstructure-connectivity-lab/BEAST-brain-extraction/releases/download/v0.2.0
 wheel=animal_brainmask-0.2.0-py3-none-any.whl
 curl -fLO "$base/$wheel"
 curl -fLsS "$base/SHA256SUMS" | grep -F "  $wheel" | sha256sum -c - &&

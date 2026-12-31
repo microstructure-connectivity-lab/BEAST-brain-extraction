@@ -17,7 +17,7 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/schillkg/BEAST-brain-extraction"
+Homepage = "https://github.com/microstructure-connectivity-lab/BEAST-brain-extraction"
 
 [project.scripts]
 beast = "animal_brainmask.cli:main"
