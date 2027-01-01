@@ -4,7 +4,7 @@
 
 Give nn-BEAST a 3D animal or human MRI in NIfTI format and get a binary brain mask on the same voxel grid.
 
-The recommended [v0.2.0 release](https://github.com/microstructure-connectivity-lab/BEAST-brain-extraction/releases/tag/v0.2.0) includes the frozen nn-BEAST model from epoch 1,108. This checkpoint supersedes v0.2.1 following paired visual review. The installation command below selects v0.2.0 explicitly, including on systems with v0.2.1 installed. Run `beast --version` to confirm `nn-BEAST 0.2.0`.
+The [0.2.0.post1 package](https://github.com/microstructure-connectivity-lab/BEAST-brain-extraction/releases/tag/v0.2.0.post1) includes the frozen nn-BEAST v0.2.0 model from epoch 1,108. This packaging revision includes the license and preserves the original inference weights. This checkpoint supersedes v0.2.1 following paired visual review. The installation command below selects 0.2.0.post1 explicitly, including on systems with v0.2.1 installed. Run `beast --version` to confirm `nn-BEAST 0.2.0.post1`.
 
 ## Install and run
 
@@ -13,11 +13,11 @@ Check that you have Python 3.12 with `python3.12 --version`. On a Mac with Homeb
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install https://github.com/microstructure-connectivity-lab/BEAST-brain-extraction/releases/download/v0.2.0/animal_brainmask-0.2.0-py3-none-any.whl
+python -m pip install https://github.com/microstructure-connectivity-lab/BEAST-brain-extraction/releases/download/v0.2.0.post1/animal_brainmask-0.2.0.post1-py3-none-any.whl
 beast scan.nii.gz --mask scan_brain_mask.nii.gz
 ```
 
-Replace `scan.nii.gz` with your scan filename. Use a new filename for the mask. [Download the wheel](https://github.com/microstructure-connectivity-lab/BEAST-brain-extraction/releases/download/v0.2.0/animal_brainmask-0.2.0-py3-none-any.whl) · [Apptainer / Singularity SIF](container/README.md)
+Replace `scan.nii.gz` with your scan filename. Use a new filename for the mask. [Download the wheel](https://github.com/microstructure-connectivity-lab/BEAST-brain-extraction/releases/download/v0.2.0.post1/animal_brainmask-0.2.0.post1-py3-none-any.whl) · [Apptainer / Singularity SIF](container/README.md)
 
 `.venv` keeps nn-BEAST and its dependencies in a project folder. Use `source .venv/bin/activate` again when you open a new terminal in that folder. On Apple Silicon Macs, nn-BEAST uses the CPU.
 
@@ -38,7 +38,7 @@ The default output is the binary mask. `--output` and `-o` are also accepted for
 From the folder containing your scan, set `SIF` to your container file.
 
 ```bash
-SIF=path/to/animal-brainmask-0.2.0.sif
+SIF=path/to/animal-brainmask-0.2.0.post1.sif
 apptainer run --nv --cleanenv --bind "$PWD:/data" "$SIF" \
   /data/scan.nii.gz --mask /data/scan_brain_mask.nii.gz --device cuda
 ```
@@ -52,3 +52,7 @@ To also save the brain-extracted MRI, append `--brain-extracted /data/scan_brain
 - nn-BEAST normalizes intensities, resamples the field of view internally, and maps the prediction back to the input scan. Preprocessing runs automatically. Relative voxel sizes guide resizing. The model uses voxel indices if those sizes are unusable or would flatten the volume. Shear or disagreement between spacing fields alone does not prevent inference. The output retains the original spatial header.
 
 Run `beast --help` for options. `abet`, `anybrainseg`, `sab`, `unistrip`, `animalbrainseg`, `animalbrainmask`, and `animal-brainmask` also invoke the same command.
+
+## License
+
+The [Apache License 2.0](LICENSE) covers the original nn-BEAST source code and the trained v0.2.0 weights included in the wheel and container. See [NOTICE](NOTICE) for attribution. Third-party software and research datasets retain their own terms.

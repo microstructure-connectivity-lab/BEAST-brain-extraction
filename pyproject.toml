@@ -1,10 +1,12 @@
 [build-system]
-requires = ["setuptools>=70"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "animal-brainmask"
-version = "0.2.0"
+version = "0.2.0.post1"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 description = "nn-BEAST brain extraction for MRI across species and image types"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"

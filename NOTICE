@@ -1,0 +1,10 @@
+nn-BEAST
+
+The Apache License, Version 2.0 applies to the original nn-BEAST source
+code and the nn-BEAST v0.2.0 trained model weights included in this
+distribution (epoch 1,108).
+
+nn-BEAST uses nnU-Net (https://github.com/MIC-DKFZ/nnUNet), licensed
+under the Apache License, Version 2.0. Third-party components retain
+their own licenses. Training and evaluation datasets are outside the
+scope of this software and model license.
